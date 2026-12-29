@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BMRIT009 · Principle of Management — Interactive Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-brand">
+        <div class="brand-badge">BMRIT009</div>
+        <div>
+          <h1 class="brand-title">Principle of Management</h1>
+          <p class="brand-sub">First Principles · Systems Hub</p>
+        </div>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>Overall Mastery</span>
+          <strong id="progress-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="progress-meta" id="progress-meta">0 of 20 questions mastered</p>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <div class="nav-group-label">Foundation</div>
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">◈</span>
+          <span>Master Engine</span>
+        </button>
+
+        <div class="nav-group-label">Course Units</div>
+        <button class="nav-item" data-view="unit-1">
+          <span class="nav-num">I</span>
+          <span>Mgmt, Plan, Org, Control</span>
+          <span class="nav-co">CO1</span>
+        </button>
+        <button class="nav-item" data-view="unit-2">
+          <span class="nav-num">II</span>
+          <span>Groups &amp; Leadership</span>
+          <span class="nav-co">CO2</span>
+        </button>
+
+        <div class="nav-group-label">Active Practice</div>
+        <button class="nav-item" data-view="questions">
+          <span class="nav-icon">☰</span>
+          <span>20-Question Bank</span>
+        </button>
+        <button class="nav-item" data-view="caselab">
+          <span class="nav-icon">⊞</span>
+          <span>20-Mark Case Lab</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">⧉</span>
+          <span>Active Recall Cards</span>
+        </button>
+        <button class="nav-item" data-view="cheatsheet">
+          <span class="nav-icon">⚡</span>
+          <span>Just Before Exam</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-subtle" id="reset-progress-btn" title="Reset saved progress">Reset Progress</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="global-search"
+            placeholder="Search topics, theories, Q1–Q20, traps..."
+            aria-label="Search study hub"
+          />
+          <kbd class="search-kbd">/</kbd>
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="teach-toggle-btn" id="teach-toggle" aria-pressed="false" title="Toggle VC Screen-Share & Presenter Cues">
+            <span>🎙</span>
+            <span id="teach-label">VC Teach Mode</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon">☾</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="color-legend-bar" aria-label="Color guide for reading cards">
+        <span class="legend-chip l-q"><i></i>Question</span>
+        <span class="legend-chip l-exp"><i></i>Explanation (Read First)</span>
+        <span class="legend-chip l-ans"><i></i>Model Answer (Write This)</span>
+        <span class="legend-chip l-vc"><i></i>Logic &amp; VC Notes</span>
+        <span class="legend-chip l-trap"><i></i>Exam Trap</span>
+      </div>
+
+      <main class="content" id="content" tabindex="-1">
+        <!-- Views rendered dynamically by app.js -->
+      </main>
+    </div>
+
+    <!-- Phone Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Quick mobile navigation">
+      <button class="mbn-btn active" data-mbn="home"><span>◈</span><small>Home</small></button>
+      <button class="mbn-btn" data-mbn="units"><span>☰</span><small>Units</small></button>
+      <button class="mbn-btn" data-mbn="questions"><span>?</span><small>Q&amp;A</small></button>
+      <button class="mbn-btn" data-mbn="caselab"><span>⊞</span><small>Cases</small></button>
+      <button class="mbn-btn" data-mbn="cheatsheet"><span>⚡</span><small>Exam</small></button>
+    </nav>
+  </div>
+
+  <script src="data.js?v=1"></script>
+  <script src="qa_notes.js?v=1"></script>
+  <script src="question_guides.js?v=1"></script>
+  <script src="caselab_notes.js?v=1"></script>
+  <script src="cheatsheet_data.js?v=1"></script>
+  <script src="visuals.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
