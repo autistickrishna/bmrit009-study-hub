@@ -538,7 +538,8 @@
         <button class="btn-secondary" id="btn-expand-all" style="margin-left:auto; padding:6px 12px; font-size:12.5px;">Expand All</button>
         <button class="btn-secondary" id="btn-collapse-all" style="padding:6px 12px; font-size:12.5px;">Collapse All</button>
       </div>
-      <p style="font-size:13px; color:var(--text-soft); margin:0 0 12px;">Showing <strong>${filtered.length}</strong> of 20 questions</p>
+      <p style="font-size:13px; color:var(--text-soft); margin:0 0 8px;">Showing <strong>${filtered.length}</strong> of ${DATA.questions.length} questions · Tap to jump:</p>
+      ${filtered.length > 1 ? `<div class="q-jump-strip" aria-label="Quick jump to question">${filtered.map(q => `<button class="q-jump-chip ${state.mastered.has(q.n) ? 'done' : ''}" data-qjump="${q.n}">Q${q.n}</button>`).join('')}</div>` : ''}
       <div class="q-list">${filtered.length ? filtered.map(renderQuestionCard).join('') : '<div class="card"><p>No questions match these filters.</p></div>'}</div>`;
 
     ['unit', 'btl', 'marks', 'status'].forEach(k => {
@@ -554,6 +555,14 @@
     document.getElementById('btn-collapse-all').addEventListener('click', () => {
       state.expandedQ.clear();
       renderQuestions();
+    });
+    contentEl.querySelectorAll('[data-qjump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const n = Number(btn.dataset.qjump);
+        state.expandedQ.add(n);
+        const el = document.querySelector(`[data-q="${n}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
     bindQuestionEvents();
   }
@@ -871,6 +880,18 @@
   });
 
   document.addEventListener('click', (e) => { if (!e.target.closest('.search-wrap')) searchResults.hidden = true; });
+
+  // Floating Back-to-Top button for effortless mobile scrolling
+  const topBtn = document.createElement('button');
+  topBtn.className = 'back-to-top-btn';
+  topBtn.setAttribute('aria-label', 'Scroll back to top');
+  topBtn.title = 'Back to top';
+  topBtn.textContent = '↑';
+  document.body.appendChild(topBtn);
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('visible', window.scrollY > 360);
+  }, { passive: true });
 
   updateProgressUI();
   render();
