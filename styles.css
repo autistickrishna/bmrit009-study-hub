@@ -2071,3 +2071,232 @@ html, body {
     display: none;
   }
 }
+
+/* ══ ROOT MOBILE-FRIENDLY OVERHAUL (320px–768px phones) ══ */
+.app-shell,
+.main-col,
+.content,
+.grid-2 > *,
+.grid-3 > *,
+.q-split > *,
+.case-grid > *,
+.vc-cue-grid > *,
+.q-tailored-grid > *,
+.q-decode-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  /* Kill accidental horizontal page overflow completely */
+  html, body, .app-shell, .main-col, .content {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Compact, non-cramped topbar on 360px phones */
+  .topbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .search-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+  #global-search {
+    padding: 8px 10px 8px 30px;
+    font-size: 13px;
+    height: 36px;
+  }
+  .search-icon {
+    left: 9px;
+    font-size: 13px;
+  }
+  .topbar-actions {
+    gap: 5px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+  .teach-toggle-btn {
+    padding: 0 9px;
+    height: 36px;
+    font-size: 12px;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  /* Make ALL SVGs fit phone width crisply — no awkward tiny swipe traps */
+  .diagram-card,
+  .q-visual-box,
+  .q-decode-svg {
+    padding: 8px !important;
+    overflow-x: auto;
+  }
+  .diagram-card svg,
+  .q-visual-box svg,
+  .q-decode-svg svg {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .diagram-card::after,
+  .q-visual-box::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Flatten heavy nested box padding so text has full breathing room */
+  .content {
+    padding: 12px 10px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+  .section-block {
+    margin-bottom: 22px;
+  }
+  .section-title {
+    font-size: 19px;
+  }
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 14px 0 20px;
+  }
+  .stat-card {
+    padding: 12px;
+  }
+  .stat-val {
+    font-size: 22px;
+  }
+  .grid-2,
+  .grid-3,
+  .q-split,
+  .case-grid,
+  .q-decode-grid,
+  .q-tailored-grid,
+  .vc-cue-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+  .lesson-card,
+  .card,
+  .case-model-answer {
+    padding: 13px 12px;
+  }
+  .lesson-head {
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .lesson-head h3 {
+    font-size: 18px;
+  }
+
+  /* Question cards: clean full-width text without triple-nested squeeze */
+  .q-row {
+    padding: 11px 11px;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .q-text {
+    font-size: 14px;
+    line-height: 1.42;
+  }
+  .q-toggle {
+    width: 100%;
+    text-align: center;
+    padding: 7px 10px;
+    min-height: 36px;
+    font-size: 12.5px;
+  }
+  .q-answer {
+    padding: 10px 8px;
+  }
+  .q-zone-question,
+  .q-decode-box,
+  .q-zone-answer,
+  .q-split-side,
+  .q-full-tailored {
+    padding: 11px 10px;
+    border-radius: 9px;
+    border-left-width: 4px;
+  }
+  .q-split-q {
+    font-size: 15px;
+  }
+  .q-split-prose,
+  .q-tailored-block,
+  .case-model-answer pre {
+    font-size: 13.8px;
+    line-height: 1.56;
+  }
+
+  /* Readable scrollable tables on phones (no crushed vertical words) */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrap table {
+    min-width: 460px;
+    font-size: 12.6px;
+  }
+  th, td {
+    padding: 8px 10px;
+  }
+
+  /* Clean stacked bottom pager & unit buttons */
+  .unit-pager {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .unit-pager .btn-primary,
+  .unit-pager .btn-secondary,
+  .unit-actions .btn-primary,
+  .unit-actions .btn-secondary {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Keep filters crisp 2x2 grid */
+  .filters-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    padding: 10px;
+  }
+  .filter-select {
+    width: 100%;
+    font-size: 12.5px;
+    padding: 6px 8px;
+    min-height: 38px;
+  }
+
+  /* Flashcard comfortable thumb sizing */
+  .flash-controls {
+    gap: 8px;
+  }
+  .flashcard {
+    padding: 16px 14px;
+    min-height: 220px;
+    border-radius: 14px;
+  }
+  .flash-front-q {
+    font-size: 18px;
+    margin: 12px 0;
+  }
+  .flash-nav {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 6px;
+  }
+  .flash-nav button {
+    padding: 8px 6px;
+    font-size: 12.5px;
+  }
+  .kb-legend {
+    display: none;
+  }
+}
