@@ -2095,6 +2095,15 @@ html, body {
     overflow-x: hidden;
   }
 
+  /* Sidebar drawer always floats cleanly ABOVE bottom nav */
+  .sidebar {
+    z-index: 55;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .sidebar-backdrop {
+    z-index: 50;
+  }
+
   /* Compact, non-cramped topbar on 360px phones */
   .topbar {
     padding: 8px 10px;
@@ -2129,24 +2138,57 @@ html, body {
     flex-shrink: 0;
   }
 
-  /* Make ALL SVGs fit phone width crisply — no awkward tiny swipe traps */
+  /* Show ALL 5 color legend items cleanly wrapped on 2 compact rows */
+  .color-legend-bar {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    white-space: normal !important;
+    padding: 6px 10px !important;
+    gap: 4px 10px !important;
+    font-size: 10.5px !important;
+    justify-content: flex-start;
+  }
+
+  /* Crisp eyebrow pill when wrapping */
+  .eyebrow {
+    border-radius: 8px;
+    line-height: 1.4;
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+
+  /* Keep SVGs crisp and legible with smooth in-box scroll (zero page overflow) */
   .diagram-card,
   .q-visual-box,
   .q-decode-svg {
     padding: 8px !important;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  .diagram-card svg,
-  .q-visual-box svg,
+  .diagram-card svg {
+    min-width: 520px !important;
+    width: 520px !important;
+    height: auto !important;
+  }
+  .q-visual-box svg {
+    min-width: 440px !important;
+    width: 440px !important;
+    height: auto !important;
+  }
   .q-decode-svg svg {
-    min-width: 0 !important;
+    min-width: 360px !important;
     width: 100% !important;
     height: auto !important;
   }
   .diagram-card::after,
   .q-visual-box::after {
-    content: none !important;
-    display: none !important;
+    content: "← Swipe diagram →" !important;
+    display: block !important;
+    text-align: center;
+    font-size: 9.8px;
+    color: var(--text-soft);
+    margin-top: 4px;
+    font-family: var(--font-mono);
   }
 
   /* Flatten heavy nested box padding so text has full breathing room */
@@ -2194,6 +2236,19 @@ html, body {
     font-size: 18px;
   }
 
+  /* FIX: Case Lab step header & Hide/Show button no longer overflow! */
+  .case-step-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .case-step-head .q-toggle {
+    width: auto !important;
+    min-height: 32px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
   /* Question cards: clean full-width text without triple-nested squeeze */
   .q-row {
     padding: 11px 11px;
@@ -2204,7 +2259,7 @@ html, body {
     font-size: 14px;
     line-height: 1.42;
   }
-  .q-toggle {
+  .q-row > .q-toggle {
     width: 100%;
     text-align: center;
     padding: 7px 10px;
@@ -2233,18 +2288,30 @@ html, body {
     line-height: 1.56;
   }
 
-  /* Readable scrollable tables on phones (no crushed vertical words) */
+  /* Fit tables cleanly inside phone width — ZERO clipped buttons! */
   .table-wrap {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
   .table-wrap table {
-    min-width: 460px;
-    font-size: 12.6px;
+    min-width: 0 !important;
+    width: 100%;
+    font-size: 12px;
+    table-layout: auto;
   }
   th, td {
-    padding: 8px 10px;
+    padding: 7px 6px;
+    word-break: break-word;
+    vertical-align: top;
+  }
+  th {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+  .q-source-link {
+    white-space: nowrap;
+    font-size: 11.5px;
   }
 
   /* Clean stacked bottom pager & unit buttons */
@@ -2274,9 +2341,12 @@ html, body {
     min-height: 38px;
   }
 
-  /* Flashcard comfortable thumb sizing */
+  /* Compact Flashcard toolbar (2 neat rows instead of 3) */
   .flash-controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
     gap: 8px;
+    align-items: center;
   }
   .flashcard {
     padding: 16px 14px;

@@ -169,7 +169,7 @@
         ${box(215, 12, 350, 52, 'SHARED GOAL > ONE PERSON', 'Coordinate people, time, budget & machines', 'var(--bg-soft)', 'var(--border-strong)')}
         ${arrow(310, 64, 185, 100)}
         ${arrow(470, 64, 595, 100)}
-        ${box(20, 102, 330, 56, 'UNIT I · Build the Machine (CO1)', 'POSDC · MBO · Plan · Organize · Staff · Control · Stress', 'var(--accent-soft)', 'var(--accent)')}
+        ${box(20, 102, 330, 56, 'UNIT I · Build the Machine (CO1)', 'POSDC · MBO · Plan · Staff · Control', 'var(--accent-soft)', 'var(--accent)')}
         ${box(430, 102, 330, 56, 'UNIT II · Lead the People (CO2)', 'Group Dynamics · Tuckman 5 · Styles · Theories', 'var(--purple-soft)', 'var(--purple)')}
         ${arrow(185, 158, 305, 178)}
         ${arrow(595, 158, 475, 178)}
